@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>George & Gina 💙💜 2° Aniversario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Dancing+Script:wght@400;600;700&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ✨ CANVAS DE PARTÍCULAS -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- 🌸 PANTALLA DE BIENVENIDA (toca para entrar + arranca música) -->
+  <div id="welcome-screen">
+    <div class="welcome-bg"></div>
+    <div class="welcome-particles" id="welcome-particles"></div>
+    <div class="welcome-content">
+      <div class="welcome-gems">
+        <span class="wg wg-1">💙</span>
+        <span class="wg wg-2">💜</span>
+        <span class="wg wg-3">💙</span>
+      </div>
+      <h1 class="welcome-names">George <span class="amp">&amp;</span> Gina</h1>
+      <p class="welcome-sub">2° Aniversario de Matrimonio</p>
+      <div class="welcome-divider">
+        <span class="divider-line"></span>
+        <span class="divider-gem">💜</span>
+        <span class="divider-line"></span>
+      </div>
+      <button class="welcome-btn" id="welcome-btn" onclick="enterApp()">
+        <span class="welcome-btn-icon">🎵</span>
+        <span class="welcome-btn-text">Toca para entrar</span>
+      </button>
+      <p class="welcome-hint">Con música especial para ustedes</p>
+    </div>
+  </div>
+
+  <!-- 💫 OVERLAY DE APERTURA MEJORADO -->
+  <div id="unlock-overlay" class="hidden">
+    <div class="unlock-bg-photo"></div>
+    <div class="unlock-particles" id="unlock-particles"></div>
+    <div class="unlock-rays"></div>
+    <div class="unlock-content">
+      <div class="unlock-rings">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+      </div>
+      <div class="unlock-hearts-top">
+        <span class="uh uh-1">💙</span>
+        <span class="uh uh-2">💜</span>
+        <span class="uh uh-3">💙</span>
+      </div>
+      <h2 class="unlock-title">Feliz Aniversario</h2>
+      <p class="unlock-names">George &amp; Gina</p>
+      <p class="unlock-years">2 años juntos</p>
+      <div class="unlock-hearts-bottom">
+        <span class="uh uh-4">💜</span>
+        <span class="uh uh-5">💙</span>
+        <span class="uh uh-6">💜</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🎵 CONTROL DE MÚSICA -->
+  <div id="music-control">
+    <button id="music-btn" onclick="toggleMusic()" title="Música">
+      <span id="music-icon">🎵</span>
+    </button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PANTALLA 1: CUENTA REGRESIVA
+  ═══════════════════════════════════════════ -->
+  <div id="screen-countdown" class="screen">
+
+    <!-- PORTADA -->
+    <div class="cover-hero">
+      <img src="image/portada 2.jpg" alt="George y Gina" class="cover-img" />
+      <div class="cover-overlay"></div>
+      <div class="cover-content">
+        <p class="cover-pre">Celebrando</p>
+        <h1 class="names-title">George <span class="amp">&amp;</span> Gina</h1>
+        <p class="subtitle-header">2° Aniversario de Matrimonio</p>
+        <div class="cover-divider">
+          <span class="divider-gem">💙</span>
+          <span class="divider-line"></span>
+          <span class="divider-gem">💜</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="countdown-section">
+      <p class="countdown-label">Falta poco para nuestro día especial en el Señor</p>
+      <div class="countdown-grid">
+        <div class="time-block">
+          <span id="days" class="time-number">00</span>
+          <span class="time-label">Días</span>
+        </div>
+        <div class="time-separator">:</div>
+        <div class="time-block">
+          <span id="hours" class="time-number">00</span>
+          <span class="time-label">Horas</span>
+        </div>
+        <div class="time-separator">:</div>
+        <div class="time-block">
+          <span id="minutes" class="time-number">00</span>
+          <span class="time-label">Minutos</span>
+        </div>
+        <div class="time-separator">:</div>
+        <div class="time-block">
+          <span id="seconds" class="time-number">00</span>
+          <span class="time-label">Segundos</span>
+        </div>
+      </div>
+      <p class="countdown-sub">💙💜 George &amp; Gina, falta poco para nuestro día especial en el Señor</p>
+    </section>
+
+    <section class="verse-section fade-in-verse">
+      <div class="verse-card">
+        <div class="verse-gem">💙</div>
+        <blockquote class="verse-text">
+          "Y en cuanto a las palabras que hemos hablado tú y yo,<br/>
+          el Señor esté entre nosotros dos para siempre."
+        </blockquote>
+        <cite class="verse-ref">— 1 Samuel 20:23</cite>
+      </div>
+    </section>
+
+    <section class="waiting-phrases">
+      <p class="rotating-phrase" id="rotating-phrase"></p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PANTALLA 2: CONTENIDO DESBLOQUEADO
+  ═══════════════════════════════════════════ -->
+  <div id="screen-unlocked" class="screen hidden">
+
+    <!-- PORTADA CELEBRACIÓN -->
+    <div class="cover-hero cover-hero-celebration">
+      <img src="image/portada 2.jpg" alt="George y Gina" class="cover-img" />
+      <div class="cover-overlay cover-overlay-celebration"></div>
+      <div class="cover-content">
+        <p class="cover-pre">Feliz</p>
+        <h1 class="names-title glow-title">George <span class="amp">&amp;</span> Gina</h1>
+        <p class="subtitle-header">💙 2° Aniversario de Matrimonio 💜</p>
+        <div class="cover-divider">
+          <span class="divider-gem">💙</span>
+          <span class="divider-line"></span>
+          <span class="divider-gem">💜</span>
+        </div>
+        <p class="cover-date">18 de Agosto · 2 Años · Para Siempre</p>
+      </div>
+    </div>
+
+    <section class="main-message fade-in-section">
+      <div class="message-card">
+        <div class="hearts-deco">💙 💜 💙</div>
+        <h2 class="message-title">Feliz 2° Aniversario</h2>
+        <p class="message-body">
+          Mi cielito, hoy cumplimos dos años de casados y solo puedo darle gracias a Dios por nuestra vida juntos. Han sido dos años de aprender, crecer, reír, apoyarnos y caminar de la mano del Señor, y sinceramente no cambiaría nada de lo que hemos vivido.
+        </p>
+        <p class="message-body">
+          Gracias por ser esa mujer tan especial conmigo, por tu paciencia, tu amor, tu forma de cuidarme y por estar conmigo aun en los días difíciles. A veces te miro y todavía me sorprende pensar que Dios me permitió compartir mi vida contigo.
+        </p>
+        <p class="message-body">
+          No necesito grandes cosas para ser feliz, porque tenerte a mi lado ya es una bendición enorme. Mi lugar favorito siempre será contigo, hablando, riendo, orando juntos o simplemente abrazados.
+        </p>
+        <p class="message-body">
+          Le pido a Dios que nos permita seguir unidos muchos años más, amándonos cada día mejor y poniendo siempre a Cristo en el centro de nuestro hogar.
+        </p>
+        <p class="message-body message-closing">
+          Te amo muchísimo mi vida. 💙💜
+        </p>
+        <div class="hearts-deco">💙 💜 💙</div>
+      </div>
+    </section>
+
+    <section class="verse-section verse-big fade-in-section">
+      <div class="verse-card verse-card-big">
+        <div class="verse-gem verse-gem-big">💜</div>
+        <blockquote class="verse-text verse-text-big">
+          "Y en cuanto a las palabras que hemos hablado tú y yo,<br/>
+          el Señor esté entre nosotros dos para siempre."
+        </blockquote>
+        <cite class="verse-ref verse-ref-big">— 1 Samuel 20:23</cite>
+      </div>
+    </section>
+
+    <section class="gallery-section fade-in-section">
+      <h3 class="gallery-title">💙 Nuestros Recuerdos 💜</h3>
+      <div class="gallery-container">
+        <button class="gallery-btn prev-btn" onclick="prevPhoto()">&#8249;</button>
+        <div class="gallery-frame">
+          <div class="gallery-track" id="gallery-track">
+            <!-- Las 34 fotos se generan desde app.js -->
+          </div>
+          <div class="gallery-dots" id="gallery-dots"></div>
+        </div>
+        <button class="gallery-btn next-btn" onclick="nextPhoto()">&#8250;</button>
+      </div>
+      <p class="gallery-hint">← Desliza para ver más recuerdos →</p>
+    </section>
+
+    <section class="phrases-section fade-in-section">
+      <h3 class="phrases-title">✨ Palabras para el Camino</h3>
+      <div class="phrases-carousel" id="phrases-carousel">
+        <div class="phrase-card active-phrase">
+          <p>"El amor es sufrido, es benigno; el amor no tiene envidia, el amor no es jactancioso, no se envanece."</p>
+          <cite>— 1 Corintios 13:4</cite>
+        </div>
+        <div class="phrase-card">
+          <p>"Por tanto, lo que Dios juntó, no lo separe el hombre."</p>
+          <cite>— Marcos 10:9</cite>
+        </div>
+        <div class="phrase-card">
+          <p>"Maridos, amad a vuestras mujeres, así como Cristo amó a la iglesia."</p>
+          <cite>— Efesios 5:25</cite>
+        </div>
+        <div class="phrase-card">
+          <p>"Dos son mejor que uno; porque tienen mejor paga de su trabajo."</p>
+          <cite>— Eclesiastés 4:9</cite>
+        </div>
+        <div class="phrase-card">
+          <p>"El que halla esposa halla el bien, y alcanza la benevolencia de Jehová."</p>
+          <cite>— Proverbios 18:22</cite>
+        </div>
+      </div>
+      <div class="phrase-nav">
+        <button onclick="prevPhrase()" class="phrase-nav-btn">&#8249;</button>
+        <span id="phrase-indicator"></span>
+        <button onclick="nextPhrase()" class="phrase-nav-btn">&#8250;</button>
+      </div>
+    </section>
+
+    <section class="prayer-section fade-in-section">
+      <button class="prayer-btn" onclick="openPrayer()">
+        🙏 Oración por George &amp; Gina
+      </button>
+    </section>
+
+    <footer class="footer-love">
+      <p>💙 Con amor eterno en el Señor 💜</p>
+      <p class="footer-year">18 de Agosto · 2 Años · Para Siempre</p>
+    </footer>
+
+  </div>
+
+  <!-- Modal de oración -->
+  <div id="prayer-modal" class="modal hidden">
+    <div class="modal-overlay" onclick="closePrayer()"></div>
+    <div class="modal-content">
+      <button class="modal-close" onclick="closePrayer()">✕</button>
+      <div class="modal-gem">🙏</div>
+      <h3 class="modal-title">Oración por George &amp; Gina</h3>
+      <p class="modal-prayer">
+        Señor Dios, Padre celestial,<br/><br/>
+        Te damos gracias por la vida de George y Gina,
+        por el amor que has puesto en sus corazones
+        y por cada día que los has unido en Tu nombre.<br/><br/>
+        Que Tu presencia sea el centro de su hogar,
+        que Tu Palabra sea la guía de su camino,
+        y que Tu amor sea el fundamento de su matrimonio.<br/><br/>
+        Bendice cada año que viene, cada sueño compartido,
+        cada prueba que los fortalezca y cada alegría que los una más.<br/><br/>
+        En el nombre de Jesús, Amén. 🙏
+      </p>
+      <div class="modal-hearts">💙 💜 💙</div>
+    </div>
+  </div>
+
+  <!-- Audio -->
+  <audio id="bg-music" loop>
+    <source src="music/pista 1.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
